@@ -17,11 +17,11 @@ public abstract class Producto {
     private boolean activo;
 
     public Producto(String codigo, String nombre, double precioBase, int cantidadDisponible, boolean activo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precioBase = precioBase;
-        this.cantidadDisponible = cantidadDisponible;
-        this.activo = activo;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setPrecioBase(precioBase);
+        setCantidadDisponible(cantidadDisponible);
+        setActivo(activo);
     }
 
     public String getCodigo() {
@@ -45,6 +45,9 @@ public abstract class Producto {
     }
 
     public void setPrecioBase(double precioBase) {
+        if (precioBase < 0){
+            throw new MenorQueCeroException("El precio base debe ser mayor que cero.");
+        }
         this.precioBase = precioBase;
     }
 
@@ -53,6 +56,9 @@ public abstract class Producto {
     }
 
     public void setCantidadDisponible(int cantidadDisponible) {
+        if (cantidadDisponible < 0 ){
+            throw new MenorQueCeroException("La cantidad disponible no puede ser negativa.");
+        }
         this.cantidadDisponible = cantidadDisponible;
     }
 

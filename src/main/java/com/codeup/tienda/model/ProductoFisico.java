@@ -21,8 +21,8 @@ public class ProductoFisico extends Producto {
             double peso,
             double costoEnvio) {
         super(codigo, nombre, precioBase, cantidadDisponible, activo);
-        this.peso = peso;
-        this.costoEnvio = costoEnvio;
+        setPeso(peso);
+        setCostoEnvio(costoEnvio);
     }
 
     public double getPeso() {
@@ -30,6 +30,9 @@ public class ProductoFisico extends Producto {
     }
 
     public void setPeso(double peso) {
+        if (peso < 0){
+            throw new MenorQueCeroException("El peso debe ser mayor que cero.");
+        }
         this.peso = peso;
     }
 
@@ -38,6 +41,9 @@ public class ProductoFisico extends Producto {
     }
 
     public void setCostoEnvio(double costoEnvio) {
+        if (costoEnvio < 0){
+            throw new MenorQueCeroException("El costo de envío no puede ser negativo.");
+        }
         this.costoEnvio = costoEnvio;
     }
 

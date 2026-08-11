@@ -46,7 +46,7 @@ public class ProductoDigital extends Producto {
 
     @Override
     public double calcularPrecioFinal() {
-    double precioFinal;    
+
     double descuento;
     
     if (getTamanioArchivo() > 5){
@@ -55,9 +55,9 @@ public class ProductoDigital extends Producto {
     else {
         descuento = 0.10;
     } 
-    precioFinal = getPrecioBase() - getPrecioBase() * descuento;
+    return getPrecioBase() - getPrecioBase() * descuento;
     
-    return precioFinal;
+     
 }
 
 }

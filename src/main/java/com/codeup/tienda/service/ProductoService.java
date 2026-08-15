@@ -2,8 +2,8 @@
 package com.codeup.tienda.service;
 
 import com.codeup.tienda.model.Producto;
-
 import com.codeup.tienda.repository.ProductoRepository;
+import java.util.ArrayList;
 
 public class ProductoService {
     
@@ -16,7 +16,6 @@ public class ProductoService {
     
     public void registrarProducto(Producto producto){
         //Validar los datos
-        //Validar vodigo
         if (producto.getCodigo().isBlank()){
             throw new DatoInvalidoException("Lo sentimos campo no diligenciado o invalido");
         }
@@ -40,10 +39,24 @@ public class ProductoService {
             throw new DatoInvalidoException("Lo sentimos este codigo ya esta registrado.");
         }
         
-        
-        repository.guardar(producto);
-        
-        
         //Guardar
+        repository.guardar(producto);
     }
-}
+    
+    public ArrayList<Producto> listarProductos(){
+        return repository.listarTodos();
+    }
+    
+    public Producto buscarProducto(String codigo){
+        return repository.buscarPorCodigo(codigo);
+    }
+    
+    public boolean eliminarProducto(String codigo){
+        return repository.eliminarPorCodigo(codigo);
+    }
+    
+    public void actualizarProducto(Producto producto){
+        
+        }
+    }
+

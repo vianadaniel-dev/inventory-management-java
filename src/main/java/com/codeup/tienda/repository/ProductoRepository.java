@@ -68,6 +68,15 @@ import java.util.ArrayList;
         
         return false;
     }
+    
+    public void actualizar(Producto producto){
+       Producto productoEncontrado = buscarPorCodigo(producto.getCodigo());
+       
+       productoEncontrado.setNombre(producto.getNombre());
+       productoEncontrado.setPrecioBase(producto.getPrecioBase());
+       productoEncontrado.setCantidadDisponible(producto.getCantidadDisponible());
+       productoEncontrado.setActivo(producto.isActivo());
+    }
 
 }
 

@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.codeup.tienda.model;
 
 /**
@@ -45,7 +42,7 @@ public abstract class Producto {
     }
 
     public void setPrecioBase(double precioBase) {
-        if (precioBase < 0){
+        if (precioBase <= 0){
             throw new MenorQueCeroException("El precio base debe ser mayor que cero.");
         }
         this.precioBase = precioBase;

@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.codeup.tienda.repository;
 
 import com.codeup.tienda.model.Producto;
 import com.codeup.tienda.model.ProductoInexistenteException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  *
@@ -26,8 +25,8 @@ import java.util.ArrayList;
         productos.add(producto);
     }
 
-    public ArrayList<Producto> listarTodos() {
-        return productos;
+    public List<Producto> listarTodos() {
+        return Collections.unmodifiableList(productos);
     }
 
     public Producto buscarPorCodigo(String codigo) {

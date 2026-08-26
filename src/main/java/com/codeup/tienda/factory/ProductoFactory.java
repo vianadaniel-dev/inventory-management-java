@@ -1,14 +1,18 @@
 
 package com.codeup.tienda.factory;
 
+import com.codeup.tienda.dto.DatosProductoDigital;
+import com.codeup.tienda.dto.DatosProductoFisico;
 import com.codeup.tienda.model.Producto;
 import com.codeup.tienda.model.TipoProducto;
 
 
 public class ProductoFactory {
-    public static Producto crearProducto(TipoProducto tipo){
+    public Producto crearProductoFisico(DatosProductoFisico datos){
+    return new ProductoFisico(datos)
+    };
         
-        return null;
-        
-    }
+    public Producto crearProductoDigital(DatosProductoDigital datos){
+    return     datos
+    };
 }

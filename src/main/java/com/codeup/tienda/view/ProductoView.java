@@ -1,26 +1,26 @@
-
 package com.codeup.tienda.view;
+
 import com.codeup.tienda.model.TipoProducto;
 
 public class ProductoView extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProductoView.class.getName());
-    
+
     /**
-     * Creates new form ProductoView
-     *Agregamos la configuracion para selecionar el tipo de producto.
-     * necesitamos cambiar el parametro que recibe de "String" a "TipoProducto"
+     * Creates new form ProductoView Agregamos la configuracion para selecionar
+     * el tipo de producto. necesitamos cambiar el parametro que recibe de
+     * "String" a "TipoProducto"
      */
     public ProductoView() {
         initComponents();
-        
+
         CmbTipoProducto.removeAllItems();
-        
-        for (TipoProducto tipo : TipoProducto.values()){
+
+        for (TipoProducto tipo : TipoProducto.values()) {
             CmbTipoProducto.addItem(tipo);
-            }
-        
-            CmbTipoProducto.setSelectedItem(null); 
+        }
+
+        CmbTipoProducto.setSelectedItem(null);
     }
 
     /**
@@ -68,7 +68,7 @@ public class ProductoView extends javax.swing.JFrame {
 
         InputNombre.addActionListener(this::InputNombreActionPerformed);
 
-        CmbTipoProducto.setModel(new javax.swing.DefaultComboBoxModel<>(com.codeup.tienda.model.TipoProducto.values()));
+        CmbTipoProducto.setModel(new javax.swing.DefaultComboBoxModel<>(TipoProducto.values()));
         CmbTipoProducto.setSelectedItem(null);
         CmbTipoProducto.addActionListener(this::CmbTipoProductoActionPerformed);
 
@@ -133,11 +133,11 @@ public class ProductoView extends javax.swing.JFrame {
                 .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(LabelCantidad)
                     .addComponent(InputCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(6, 6, 6)
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGap(11, 11, 11)
+                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(LabelTipo)
                     .addComponent(CmbTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(BtnCrearProducto)
                 .addContainerGap(45, Short.MAX_VALUE))
         );
@@ -173,18 +173,20 @@ public class ProductoView extends javax.swing.JFrame {
     }//GEN-LAST:event_InputNombreActionPerformed
 
     private void CmbTipoProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CmbTipoProductoActionPerformed
-        // TODO add your handling code here:
+        TipoProducto tipoSeleccionado = 
+                (TipoProducto) CmbTipoProducto.getSelectedItem();
+        
+        System.out.println(tipoSeleccionado);
     }//GEN-LAST:event_CmbTipoProductoActionPerformed
 
     private void BtnCrearProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCrearProductoActionPerformed
-            
+
         //Getters para exponer los datos ingresados al Controller
-            //inputcodigo.getText()
-            //si es digital armo un producto digital sino uno fisico
-            // llamo a producto controller.crear(producto)
-            // controller(DatosProducto)
-            
-            //CmbTipoProducto.getSelectedItem();
+        //inputcodigo.getText()
+        //si es digital armo un producto digital sino uno fisico
+        // llamo a producto controller.crear(producto)
+        // controller(DatosProducto)
+        //CmbTipoProducto.getSelectedItem();
     }//GEN-LAST:event_BtnCrearProductoActionPerformed
 
     /**

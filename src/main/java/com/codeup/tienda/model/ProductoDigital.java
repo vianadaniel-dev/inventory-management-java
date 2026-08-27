@@ -1,10 +1,7 @@
 
 package com.codeup.tienda.model;
 
-/**
- *
- * @author unknown
- */
+
 public class ProductoDigital extends Producto {
 
     private double tamanioArchivo;

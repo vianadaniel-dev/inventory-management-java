@@ -1,5 +1,6 @@
 package com.codeup.tienda.view;
 
+import com.codeup.tienda.controller.ProductoController;
 import com.codeup.tienda.model.TipoProducto;
 
 public class ProductoView extends javax.swing.JFrame {
@@ -180,7 +181,9 @@ public class ProductoView extends javax.swing.JFrame {
     }//GEN-LAST:event_CmbTipoProductoActionPerformed
 
     private void BtnCrearProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCrearProductoActionPerformed
-
+        ProductoController controller = new ProductoController();
+        controller.crearProducto();
+        
         //Getters para exponer los datos ingresados al Controller
         //inputcodigo.getText()
         //si es digital armo un producto digital sino uno fisico

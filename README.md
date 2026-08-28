@@ -167,3 +167,29 @@ ProductoRepository
         │
       JFrame
 ```
+
+## Mejoras futuras
+
+Como posibles mejoras para futuras versiones se podrían implementar:
+
+- Persistencia de datos mediante una base de datos.
+- Inicio de sesión para diferentes usuarios.
+- Exportación del inventario a archivos CSV o PDF.
+- Generación de reportes.
+- Diseño visual más avanzado.
+- Pruebas unitarias automatizadas.
+- Uso de una excepción personalizada para los errores del inventario.
+- Registro de movimientos de entrada y salida de productos.
+
+## Autor
+
+**Daniel Viaña**
+
+- GitHub: vianadaniel-dev (https://github.com/vianadaniel-dev)
+- Correo: spideycuentas2711@gmail.com
+- Curso: Ruta Avanzada Java.
+- Fecha: 30/08/2026
+
+## Licencia
+
+Este proyecto fue desarrollado con fines académicos.

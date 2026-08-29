@@ -7,14 +7,16 @@ public class ProductoView extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProductoView.class.getName());
 
-    /**
-     * Creates new form ProductoView Agregamos la configuracion para selecionar
-     * el tipo de producto. necesitamos cambiar el parametro que recibe de
-     * "String" a "TipoProducto"
-     */
+    
     public ProductoView() {
         initComponents();
 
+     /**
+     *Agregamos la configuracion para selecionar
+     * el tipo de producto. necesitamos cambiar el parametro que recibe de
+     * "String" a "TipoProducto"
+     */
+        
         CmbTipoProducto.removeAllItems();
 
         for (TipoProducto tipo : TipoProducto.values()) {
@@ -22,6 +24,25 @@ public class ProductoView extends javax.swing.JFrame {
         }
 
         CmbTipoProducto.setSelectedItem(null);
+        
+        mostrarCamposFisicos(false);
+        mostrarCamposDigitales(false);
+    }
+    
+    
+    
+    private void mostrarCamposFisicos(boolean mostrar) {
+    LabelPeso.setVisible(mostrar);
+    InputPeso.setVisible(mostrar);
+    LabelCostoEnvio.setVisible(mostrar);
+    InputCostoEnvio.setVisible(mostrar);
+    }
+    
+    private void mostrarCamposDigitales(boolean mostrar) {
+    LabelTamanioArchivo.setVisible(mostrar);
+    InputTamanioArchivo.setVisible(mostrar);
+    LabelFormato.setVisible(mostrar);
+    InputFormato.setVisible(mostrar);
     }
 
     /**
@@ -46,6 +67,14 @@ public class ProductoView extends javax.swing.JFrame {
         InputNombre = new javax.swing.JTextField();
         CmbTipoProducto = new javax.swing.JComboBox<>();
         BtnCrearProducto = new javax.swing.JButton();
+        LabelPeso = new javax.swing.JLabel();
+        InputPeso = new javax.swing.JTextField();
+        LabelCostoEnvio = new javax.swing.JLabel();
+        InputCostoEnvio = new javax.swing.JTextField();
+        LabelTamanioArchivo = new javax.swing.JLabel();
+        InputTamanioArchivo = new javax.swing.JTextField();
+        LabelFormato = new javax.swing.JLabel();
+        InputFormato = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -76,15 +105,28 @@ public class ProductoView extends javax.swing.JFrame {
         BtnCrearProducto.setText("CREAR");
         BtnCrearProducto.addActionListener(this::BtnCrearProductoActionPerformed);
 
+        LabelPeso.setText("Peso kg");
+
+        InputPeso.addActionListener(this::InputPesoActionPerformed);
+
+        LabelCostoEnvio.setText("Costo de envío");
+
+        InputCostoEnvio.addActionListener(this::InputCostoEnvioActionPerformed);
+
+        LabelTamanioArchivo.setText("Tamaño del archivo");
+
+        InputTamanioArchivo.addActionListener(this::InputTamanioArchivoActionPerformed);
+
+        LabelFormato.setText("Formato");
+
+        InputFormato.addActionListener(this::InputFormatoActionPerformed);
+
         javax.swing.GroupLayout PanelPrincipalLayout = new javax.swing.GroupLayout(PanelPrincipal);
         PanelPrincipal.setLayout(PanelPrincipalLayout);
         PanelPrincipalLayout.setHorizontalGroup(
             PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelPrincipalLayout.createSequentialGroup()
                 .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addGap(199, 199, 199)
-                        .addComponent(LabelPrincipal))
                     .addGroup(PanelPrincipalLayout.createSequentialGroup()
                         .addGap(56, 56, 56)
                         .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -96,58 +138,104 @@ public class ProductoView extends javax.swing.JFrame {
                                     .addComponent(LabelPrecio))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(InputPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(InputCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(InputNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                        .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(InputPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(InputNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                                .addGap(68, 68, 68)
+                                                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                                        .addGap(36, 36, 36)
+                                                        .addComponent(LabelPeso)
+                                                        .addGap(18, 18, 18)
+                                                        .addComponent(InputPeso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                                        .addComponent(LabelCostoEnvio)
+                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                        .addComponent(InputCostoEnvio, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                            .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                                .addGap(47, 47, 47)
+                                                .addComponent(LabelTamanioArchivo)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(InputTamanioArchivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                             .addGroup(PanelPrincipalLayout.createSequentialGroup()
                                 .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(LabelCantidad)
-                                    .addComponent(LabelTipo))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(LabelTipo, javax.swing.GroupLayout.Alignment.TRAILING))
+                                .addGap(18, 18, 18)
                                 .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(CmbTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(InputCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                        .addComponent(InputCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(98, 98, 98)
+                                        .addComponent(LabelFormato)
+                                        .addGap(19, 19, 19)
+                                        .addComponent(InputFormato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                     .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addGap(249, 249, 249)
+                        .addGap(199, 199, 199)
+                        .addComponent(LabelPrincipal))
+                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                        .addGap(262, 262, 262)
                         .addComponent(BtnCrearProducto)))
-                .addContainerGap(206, Short.MAX_VALUE))
+                .addContainerGap(41, Short.MAX_VALUE))
         );
         PanelPrincipalLayout.setVerticalGroup(
             PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                .addGap(52, 52, 52)
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addComponent(LabelPrincipal)
-                        .addGap(30, 30, 30)
-                        .addComponent(LabelCodigo))
-                    .addComponent(InputCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LabelNombre)
-                    .addComponent(InputNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(52, 52, 52)
+                        .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                                .addComponent(LabelPrincipal)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(LabelCodigo, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(LabelCostoEnvio)
+                                        .addComponent(InputCostoEnvio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(InputCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(InputNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LabelNombre)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPrincipalLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(LabelPeso)
+                            .addComponent(InputPeso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(LabelPrecio)
-                    .addComponent(InputPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LabelCantidad)
-                    .addComponent(InputCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(11, 11, 11)
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(LabelTipo)
-                    .addComponent(CmbTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(InputPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(LabelTamanioArchivo)
+                        .addComponent(InputTamanioArchivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(LabelCantidad)
+                        .addComponent(InputCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(LabelFormato)
+                        .addComponent(InputFormato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(CmbTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(LabelTipo))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addComponent(BtnCrearProducto)
-                .addContainerGap(45, Short.MAX_VALUE))
+                .addGap(54, 54, 54))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(PanelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -174,15 +262,40 @@ public class ProductoView extends javax.swing.JFrame {
     }//GEN-LAST:event_InputNombreActionPerformed
 
     private void CmbTipoProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CmbTipoProductoActionPerformed
-        TipoProducto tipoSeleccionado = 
-                (TipoProducto) CmbTipoProducto.getSelectedItem();
-        
-        System.out.println(tipoSeleccionado);
+            TipoProducto tipoSeleccionado =
+        (TipoProducto) CmbTipoProducto.getSelectedItem();
+            
+         switch (tipoSeleccionado) {
+
+    case FISICO -> {
+        mostrarCamposFisicos(true);
+        mostrarCamposDigitales(false);
+    }
+
+    case DIGITAL -> {
+        mostrarCamposFisicos(false);
+        mostrarCamposDigitales(true);
+    }
+}   
+  
     }//GEN-LAST:event_CmbTipoProductoActionPerformed
 
     private void BtnCrearProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCrearProductoActionPerformed
+        TipoProducto tipoSeleccionado = 
+                (TipoProducto) CmbTipoProducto.getSelectedItem();
+        
         ProductoController controller = new ProductoController();
-        controller.crearProducto();
+        
+        
+        controller.crearProducto(
+                InputCodigo.getText(),
+                InputNombre.getText(),
+                InputPrecio.getText(),
+                InputCantidad.getText(),
+               tipoSeleccionado
+        );
+        
+        
         
         //Getters para exponer los datos ingresados al Controller
         //inputcodigo.getText()
@@ -191,6 +304,22 @@ public class ProductoView extends javax.swing.JFrame {
         // controller(DatosProducto)
         //CmbTipoProducto.getSelectedItem();
     }//GEN-LAST:event_BtnCrearProductoActionPerformed
+
+    private void InputCostoEnvioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputCostoEnvioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_InputCostoEnvioActionPerformed
+
+    private void InputPesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputPesoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_InputPesoActionPerformed
+
+    private void InputTamanioArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputTamanioArchivoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_InputTamanioArchivoActionPerformed
+
+    private void InputFormatoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputFormatoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_InputFormatoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -222,13 +351,21 @@ public class ProductoView extends javax.swing.JFrame {
     private javax.swing.JComboBox<TipoProducto> CmbTipoProducto;
     private javax.swing.JTextField InputCantidad;
     private javax.swing.JTextField InputCodigo;
+    private javax.swing.JTextField InputCostoEnvio;
+    private javax.swing.JTextField InputFormato;
     private javax.swing.JTextField InputNombre;
+    private javax.swing.JTextField InputPeso;
     private javax.swing.JTextField InputPrecio;
+    private javax.swing.JTextField InputTamanioArchivo;
     private javax.swing.JLabel LabelCantidad;
     private javax.swing.JLabel LabelCodigo;
+    private javax.swing.JLabel LabelCostoEnvio;
+    private javax.swing.JLabel LabelFormato;
     private javax.swing.JLabel LabelNombre;
+    private javax.swing.JLabel LabelPeso;
     private javax.swing.JLabel LabelPrecio;
     private javax.swing.JLabel LabelPrincipal;
+    private javax.swing.JLabel LabelTamanioArchivo;
     private javax.swing.JLabel LabelTipo;
     private javax.swing.JPanel PanelPrincipal;
     // End of variables declaration//GEN-END:variables
